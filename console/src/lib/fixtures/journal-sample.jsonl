@@ -1,0 +1,30 @@
+{"__REALTIME_TIMESTAMP":"1793348447835967","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.835Z [INFO ] [EdgeWorker] GitHub event transport registered (proxy mode)"}
+{"__REALTIME_TIMESTAMP":"1793348447835967","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.835Z [INFO ] [EdgeWorker] Webhook endpoint: POST /github-webhook"}
+{"__REALTIME_TIMESTAMP":"1793348447836626","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.836Z [INFO ] [GitLabEventTransport] Registered POST /gitlab-webhook endpoint (proxy mode)"}
+{"__REALTIME_TIMESTAMP":"1793348447836626","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.836Z [INFO ] [EdgeWorker] GitLab event transport registered (proxy mode)"}
+{"__REALTIME_TIMESTAMP":"1793348447836834","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.836Z [INFO ] [EdgeWorker] Webhook endpoint: POST /gitlab-webhook"}
+{"__REALTIME_TIMESTAMP":"1793348447848205","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.848Z [INFO ] [SlackEventTransport] Registered POST /slack-webhook endpoint (proxy mode)"}
+{"__REALTIME_TIMESTAMP":"1793348447848205","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.848Z [INFO ] [EdgeWorker] Slack event transport registered (proxy mode)"}
+{"__REALTIME_TIMESTAMP":"1793348447850681","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.850Z [INFO ] [EdgeWorker] ✅ Config updater registered"}
+{"__REALTIME_TIMESTAMP":"1793348447850681","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.850Z [INFO ] [EdgeWorker]    Routes: /api/update/cyrus-config, /api/update/cyrus-env,"}
+{"__REALTIME_TIMESTAMP":"1793348447850681","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.850Z [INFO ] [EdgeWorker]            /api/update/repository, /api/update/test-mcp, /api/update/configure-mcp"}
+{"__REALTIME_TIMESTAMP":"1793348447857697","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"✅ Cyrus tools MCP endpoint registered at /mcp/cyrus-tools"}
+{"__REALTIME_TIMESTAMP":"1793348447858125","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.858Z [INFO ] [EdgeWorker] ✅ Status endpoint registered"}
+{"__REALTIME_TIMESTAMP":"1793348447858125","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.858Z [INFO ] [EdgeWorker]    Route: GET /status"}
+{"__REALTIME_TIMESTAMP":"1793348447858496","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.858Z [INFO ] [EdgeWorker] ✅ Version endpoint registered"}
+{"__REALTIME_TIMESTAMP":"1793348447858496","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.858Z [INFO ] [EdgeWorker]    Route: GET /version"}
+{"__REALTIME_TIMESTAMP":"1793348447873123","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.873Z [INFO ] [SharedApplicationServer] Shared application server listening on http://localhost:3456"}
+{"__REALTIME_TIMESTAMP":"1793348447873310","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.873Z [INFO ] [CLI] Edge worker started successfully"}
+{"__REALTIME_TIMESTAMP":"1793348447873419","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"──────────────────────────────────────────────────────────────────────"}
+{"__REALTIME_TIMESTAMP":"1793348447873419","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.873Z [INFO ] [CLI] 📌 Version: 0.2.73"}
+{"__REALTIME_TIMESTAMP":"1793348447873419","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.873Z [INFO ] [CLI] 🔗 Server running on port 3456"}
+{"__REALTIME_TIMESTAMP":"1793348447873419","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.873Z [INFO ] [CLI]"}
+{"__REALTIME_TIMESTAMP":"1793348447873419","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"📦 Managing 4 repositories:"}
+{"__REALTIME_TIMESTAMP":"1793348447873649","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.873Z [INFO ] [CLI]    • acme-backend (/home/cyrus/.cyrus/repos/acme-backend)"}
+{"__REALTIME_TIMESTAMP":"1793348447873649","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.873Z [INFO ] [CLI]    • acme-dashboard (/home/cyrus/.cyrus/repos/acme-dashboard)"}
+{"__REALTIME_TIMESTAMP":"1793348447873649","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.873Z [INFO ] [CLI]    • acme-admin (/home/cyrus/.cyrus/repos/acme-admin)"}
+{"__REALTIME_TIMESTAMP":"1793348447873649","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:47.873Z [INFO ] [CLI]    • acme-voicebot (/home/cyrus/.cyrus/repos/acme-voicebot)"}
+{"__REALTIME_TIMESTAMP":"1793348447873649","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"──────────────────────────────────────────────────────────────────────"}
+{"__REALTIME_TIMESTAMP":"1793348448237761","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:20:48.236Z [INFO ] [WebhookIpValidator] Refreshed GitHub webhook allowlist: 9 CIDRs"}
+{"__REALTIME_TIMESTAMP":"1793348550880808","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:22:30.880Z [WARN ] [LinearEventTransport] Rejected Linear webhook from unauthorized IP: 198.51.100.7"}
+{"__REALTIME_TIMESTAMP":"1793348551066079","PRIORITY":"6","_SYSTEMD_UNIT":"cyrus.service","_PID":"24617","MESSAGE":"2026-10-30T08:22:31.065Z [WARN ] [LinearEventTransport] Rejected Linear webhook from unauthorized IP: 198.51.100.7"}

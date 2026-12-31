@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Refuse pushes to deploy branches. Open a PR instead.
+# Install as the cyrus user:
+#   mkdir -p ~/.cyrus/git-hooks && cp pre-push ~/.cyrus/git-hooks/ && chmod +x ~/.cyrus/git-hooks/pre-push
+#   git config --global core.hooksPath ~/.cyrus/git-hooks
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/staging)
+      echo "pre-push: refusing to push to $remote_ref (open a PR instead)" >&2
+      exit 1 ;;
+  esac
+done
+exit 0

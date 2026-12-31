@@ -1,0 +1,32 @@
+# /etc/systemd/system/cyrus.service
+# Runs Cyrus as a system user with no sudo. Create it first:
+#   sudo useradd --system --create-home --shell /bin/bash cyrus
+[Unit]
+Description=Cyrus agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cyrus
+Group=cyrus
+WorkingDirectory=/home/cyrus
+EnvironmentFile=/home/cyrus/.cyrus/.env
+Environment=PATH=/home/cyrus/.npm-global/bin:/home/cyrus/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=HOME=/home/cyrus
+ExecStart=/home/cyrus/.npm-global/bin/cyrus
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/home/cyrus /tmp
+ProtectHome=tmpfs
+BindPaths=/home/cyrus
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

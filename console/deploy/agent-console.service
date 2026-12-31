@@ -1,0 +1,27 @@
+[Unit]
+Description=Agent Console (company logins, no merging)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+# ubuntu is in systemd-journal, so journalctl -u cyrus works without sudo
+SupplementaryGroups=systemd-journal
+WorkingDirectory=/home/ubuntu/agent-console
+EnvironmentFile=/home/ubuntu/.agent-console/.env
+Environment=NODE_ENV=production
+Environment=CONSOLE_HOSTED=1
+Environment=CONSOLE_LOCAL_JOURNAL=1
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/ubuntu/agent-console/node_modules/.bin/next start -H 127.0.0.1 -p 3458
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/agent-console/.next
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

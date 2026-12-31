@@ -1,0 +1,16 @@
+agents.example.com {
+    basic_auth {
+        # caddy hash-password  (bcrypt); user name is free to choose
+        admin REPLACE_WITH_BCRYPT_HASH
+    }
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3457 {
+        # SSE: send each event as soon as it is written
+        flush_interval -1
+    }
+    header {
+        X-Robots-Tag "noindex, nofollow"
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+    }
+}

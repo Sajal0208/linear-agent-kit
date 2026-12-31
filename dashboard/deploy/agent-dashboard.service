@@ -1,0 +1,25 @@
+[Unit]
+Description=Cyrus agent dashboard (read-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+# ubuntu is in systemd-journal, so journalctl -u cyrus works without sudo
+SupplementaryGroups=systemd-journal
+WorkingDirectory=/home/ubuntu/agent-dashboard
+EnvironmentFile=/home/ubuntu/.agent-dashboard/.env
+Environment=NODE_ENV=production
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/ubuntu/agent-dashboard/node_modules/.bin/next start -H 127.0.0.1 -p 3457
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/agent-dashboard/.next
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

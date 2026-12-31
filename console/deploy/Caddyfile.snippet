@@ -1,0 +1,14 @@
+# Add to /etc/caddy/Caddyfile only after DNS (A console -> 203.0.113.10) resolves.
+console.example.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3458 {
+        flush_interval -1
+    }
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy same-origin
+        -Server
+    }
+}

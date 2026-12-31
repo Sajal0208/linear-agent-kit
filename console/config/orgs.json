@@ -1,0 +1,6 @@
+{ "orgs": [
+  { "id": "acme", "label": "Acme", "ghOwner": "acme-org", "mergeAccount": "acme-org", "botLogin": "acme-bot", "cyrusAssignee": "Cyrus", "service": "cyrus", "linearTeam": "ACM",
+    "repos": [ {"id":"backend","name":"acme-backend","base":"staging","label":"backend"}, {"id":"dashboard","name":"acme-dashboard","base":"staging","label":"dashboard"}, {"id":"admin","name":"acme-admin","base":"staging","label":"admin"}, {"id":"bot","name":"acme-voicebot","base":"main","label":"bot"} ] },
+  { "id": "globex", "label": "Globex", "ghOwner": "globex-org", "mergeAccount": "globex-org", "botLogin": "globex-org", "cyrusAssignee": "Cyrus", "service": "cyrus",
+    "repos": [ {"id":"globex-backend","name":"globex-backend","base":"main","label":"backend"}, {"id":"globex-dashboard","name":"globex-dashboard","base":"main","label":"dashboard"}, {"id":"globex-admin","name":"globex-admin","base":"main","label":"admin"} ] }
+] }

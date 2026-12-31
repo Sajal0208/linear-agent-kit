@@ -1,0 +1,11 @@
+# Forward ONLY the Linear webhook. Cyrus has other routes (/github-webhook, /slack-webhook,
+# /mcp/cyrus-tools, /api/update/*, /status) that must never be reachable from the internet.
+cyrus.example.com {
+    @linear {
+        method POST
+        path /linear-webhook
+    }
+    reverse_proxy @linear 127.0.0.1:3456
+    respond 404
+}
+# For `cyrus self-auth-linear`, add `/callback` to the path line for a moment, then remove it.

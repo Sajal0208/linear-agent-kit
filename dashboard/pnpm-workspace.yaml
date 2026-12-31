@@ -1,0 +1,5 @@
+minimumReleaseAge: 1440
+# Build scripts only esbuild (vitest) and unrs-resolver (eslint) ship; the app needs neither.
+allowBuilds:
+  esbuild: false
+  unrs-resolver: false
