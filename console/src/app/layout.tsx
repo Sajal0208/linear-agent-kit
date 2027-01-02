@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Nav } from "@/components/nav";
+import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -9,20 +9,17 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "Agent Console",
-  description: "Start, watch and answer Cyrus agent runs",
+  description: "Chat with coding agents, and start, watch and answer Cyrus agent runs",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="bg-background text-foreground antialiased">
-        <div className="flex min-h-screen flex-col md:flex-row">
-          <Nav />
-          <main className="min-w-0 flex-1 px-4 py-6 md:px-10 md:py-10">
-            <div className="mx-auto max-w-5xl">{children}</div>
-          </main>
-        </div>
-        <Toaster />
+        <ThemeProvider>
+          {children}
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );

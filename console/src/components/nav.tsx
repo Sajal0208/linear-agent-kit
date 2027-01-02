@@ -2,21 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Bot, GitPullRequest, LogOut, Plus } from "lucide-react";
+import { Activity, Bot, GitPullRequest, LogOut, MessagesSquare, Plus } from "lucide-react";
 import { useRegistry } from "@/lib/use-registry";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "/", label: "New run", icon: Plus },
+  { href: "/runs/new", label: "New run", icon: Plus },
   { href: "/runs", label: "Runs", icon: Activity },
   { href: "/prs", label: "Pull requests", icon: GitPullRequest },
 ];
 
-export function Nav() {
+export function Nav({ workspace }: { workspace: boolean }) {
   const path = usePathname();
   const reg = useRegistry();
   if (path === "/login") return null;
-  const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  const active = (href: string) => (href === "/runs" ? path.startsWith("/runs") && path !== "/runs/new" : path.startsWith(href));
   const company = reg?.me ? reg.orgs.find((o) => o.id === reg.me)?.label ?? reg.me : null;
 
   async function logout() {
@@ -35,13 +35,14 @@ export function Nav() {
           <span className="hidden text-xs text-muted-foreground md:block">{company ?? "All companies"}</span>
         </span>
       </div>
-      {LINKS.map(({ href, label, icon: Icon }) => (
+      {/* "/" is only ever the workspace, so this link is never the active one here. */}
+      {(workspace ? [{ href: "/", label: "Workspace", icon: MessagesSquare }, ...LINKS] : LINKS).map(({ href, label, icon: Icon }) => (
         <Link
           key={href}
           href={href}
           className={cn(
             "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors",
-            active(href)
+            href !== "/" && active(href)
               ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
               : "text-muted-foreground hover:bg-sidebar-accent/60 hover:text-foreground",
           )}

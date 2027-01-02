@@ -1,10 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 
-// Hosted mode only: anyone without a valid session goes to /login (pages) or gets 401 (APIs).
+// Hosted mode: anyone without a valid session goes to /login (pages) or gets 401 (APIs).
 // Each API route still checks the session itself and scopes data to that company.
 export async function middleware(req: NextRequest) {
-  if (process.env.CONSOLE_HOSTED !== "1") return NextResponse.next();
+  if (process.env.CONSOLE_HOSTED !== "1") {
+    // The private link of the workspace. The key is checked in the route, which can read files.
+    const unlock = req.nextUrl.pathname === "/" && req.nextUrl.searchParams.has("key");
+    return unlock ? NextResponse.rewrite(new URL(`/api/workspace/unlock${req.nextUrl.search}`, req.url)) : NextResponse.next();
+  }
   const { pathname } = req.nextUrl;
   if (pathname === "/login" || pathname === "/api/login") return NextResponse.next();
   const token = req.cookies.get(SESSION_COOKIE)?.value;

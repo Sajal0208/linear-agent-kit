@@ -1,0 +1,7 @@
+{
+  "repos": [
+    { "id": "web", "label": "Acme web", "owner": "acme", "name": "web", "base": "main", "path": "/Users/you/code/acme/web" },
+    { "id": "api", "label": "Acme API", "owner": "acme", "name": "api", "base": "staging", "path": "/Users/you/code/acme/api" },
+    { "id": "globex-app", "label": "Globex app", "owner": "globex", "name": "app", "base": "main", "path": "/Users/you/code/globex/app" }
+  ]
+}
