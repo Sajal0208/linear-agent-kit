@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 3000",
     "build": "next build --turbopack",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1",
+    "workspace": "node scripts/workspace.mjs",
     "lint": "eslint",
     "test": "vitest run"
   },

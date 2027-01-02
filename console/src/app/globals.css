@@ -2,7 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (@media (prefers-color-scheme: dark));
+/* next-themes puts .dark on <html>; it follows the system unless the toggle says otherwise. */
+@custom-variant dark (&:is(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -25,6 +26,10 @@
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-diff-add: var(--diff-add);
+  --color-diff-del: var(--diff-del);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
@@ -63,7 +68,7 @@
   --muted-foreground: oklch(0.5 0.02 270);
   --accent: oklch(0.95 0.02 275);
   --accent-foreground: oklch(0.3 0.08 275);
-  --destructive: oklch(0.58 0.22 25);
+  --destructive: oklch(0.55 0.21 25);
   --border: oklch(0.91 0.01 270);
   --input: oklch(0.9 0.01 270);
   --ring: oklch(0.55 0.2 275);
@@ -82,10 +87,13 @@
   --sidebar-border: oklch(0.91 0.01 270);
   --sidebar-ring: oklch(0.55 0.2 275);
   --glow: oklch(0.55 0.2 275 / 0.08);
+  --success: oklch(0.5 0.12 158);
+  --warning: oklch(0.52 0.12 70);
+  --diff-add: oklch(0.72 0.15 155 / 15%);
+  --diff-del: oklch(0.68 0.19 22 / 13%);
 }
 
-@media (prefers-color-scheme: dark) {
-:root {
+.dark {
   --background: oklch(0.14 0.01 275);
   --foreground: oklch(0.96 0.005 270);
   --card: oklch(0.18 0.012 275);
@@ -118,7 +126,10 @@
   --sidebar-border: oklch(1 0 0 / 7%);
   --sidebar-ring: oklch(0.7 0.16 278);
   --glow: oklch(0.7 0.16 278 / 0.12);
-}
+  --success: oklch(0.76 0.14 158);
+  --warning: oklch(0.82 0.13 82);
+  --diff-add: oklch(0.72 0.15 155 / 13%);
+  --diff-del: oklch(0.68 0.19 22 / 14%);
 }
 
 @layer base {
@@ -133,7 +144,148 @@
   }
 }
 
-body {
+.console-page {
   background-image: radial-gradient(60rem 30rem at 85% -10%, var(--glow), transparent 70%);
   background-attachment: fixed;
+}
+
+/* Agent workspace: a fixed, full-height app with its own scroll areas. */
+.workspace {
+  --chat-width: 46rem;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklch, var(--foreground) 22%, transparent) transparent;
+}
+
+/* Turns off screen cost no layout or paint, which keeps long threads fast. */
+.turn {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20rem;
+}
+
+/* One-line steps read as a list, so they sit closer together than messages do. */
+.quiet + .quiet {
+  margin-top: -0.5rem;
+}
+
+@keyframes status-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.status-pulse {
+  animation: status-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Replies from the agent, rendered from markdown. */
+.md {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.md > * + * {
+  margin-top: 0.75em;
+}
+.md :is(h1, h2, h3, h4) {
+  margin-top: 1.4em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md h1 {
+  font-size: 1.15rem;
+}
+.md h2 {
+  font-size: 1.02rem;
+}
+.md :is(ul, ol) {
+  padding-left: 1.4em;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li + li,
+.md li > :is(ul, ol, p + p) {
+  margin-top: 0.3em;
+}
+.md li::marker {
+  color: var(--muted-foreground);
+}
+.md .contains-task-list {
+  padding-left: 0.2em;
+  list-style: none;
+}
+.md a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+  text-underline-offset: 2px;
+}
+.md a:hover {
+  text-decoration-color: currentColor;
+}
+.md a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--ring);
+}
+.md blockquote {
+  padding-left: 0.9em;
+  border-left: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+.md hr {
+  border-color: var(--border);
+}
+.md :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+.md-code {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--card);
+}
+.md-code pre {
+  overflow-x: auto;
+  padding: 0.1rem 0.75rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  overflow-wrap: normal;
+}
+.md-table {
+  overflow-x: auto;
+}
+.md table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.md :is(th, td) {
+  padding: 0.45rem 0.9rem 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+}
+.md th {
+  font-weight: 600;
 }

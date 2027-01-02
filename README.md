@@ -15,7 +15,7 @@ This repo is the layer around it. It is not affiliated with the Cyrus project.
 
 | Folder | What it is |
 |---|---|
-| [`console/`](console) | Web app to start a run, watch its live log, answer the agent, and list its PRs. Next.js. |
+| [`console/`](console) | Web app to start a run, watch its live log, answer the agent, and list its PRs. Also has the local [agent workspace](#agent-workspace). Next.js. |
 | [`dashboard/`](dashboard) | Read-only live page: active sessions, log tail, agent PRs, server health. Next.js. |
 | [`deploy/cyrus/`](deploy/cyrus) | Hardened systemd unit, Caddy block, git `pre-push` hook and config rules for the Cyrus server. |
 | [`docs/SETUP.md`](docs/SETUP.md) | How to set the whole thing up on one VM. |
@@ -35,6 +35,24 @@ pnpm dev
 ```
 
 You need Node 22+ and pnpm 10+.
+
+## Agent workspace
+
+The console also has a workspace for chatting with coding agents on your own Mac, without Linear or a server. Each
+thread works in its own clone. Agents can change code, run sandboxed commands, query a database read-only through
+Daypass, ask to open a pull request, and review one. You approve every pull request, and nothing is ever merged.
+
+```bash
+cd console
+pnpm install
+cp .env.example .env.local                                        # add your own ANTHROPIC_API_KEY
+cp config/workspace.example.json config/workspace.local.json      # list your repos
+pnpm workspace
+```
+
+It runs on macOS only and only on your own machine. It spends money on your API key, up to a cap you set (default $20).
+What the agent reads is sent to Anthropic. Read
+[what is blocked and what is not](console/README.md#what-is-blocked-and-what-is-not) before you use it.
 
 ## Contributing
 

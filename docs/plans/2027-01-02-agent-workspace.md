@@ -39,10 +39,10 @@
 | `POST /api/threads/:id/stop` | `{}` → `{ ok }` | Engine |
 | `POST /api/threads/:id/approvals/:approvalId` | `{ decision, note? }` → `{ ok }` | Engine |
 | `GET /api/threads/:id/diff` | → `{ repos: RepoDiff[] }` | GitHub |
-| `POST /api/threads/:id/pr` | `{ repoId, title, body, draft }` → `{ pr }` | GitHub |
+| `POST /api/threads/:id/pr` | `{ repoId, title, body, draft, expectedPr?, allowSecrets?, allowWorkflows? }` → `{ pr }`; 422 `code: "secrets" \| "workflows"`, 409 `code: "pr_closed"` | GitHub |
 | `GET /api/workspace/prs` | → `{ prs: OpenPr[] }` | GitHub |
 | `POST /api/reviews` | `{ repoId, number, model, effort }` → `{ thread }` | GitHub |
-| `POST /api/threads/:id/review/post` | `{ findings: number[] }` (indexes) → `{ url }` | GitHub |
+| `POST /api/threads/:id/review/post` | `{ findings: number[], seq }` (indexes, and the `seq` of the `review` event they come from) → `{ url, warning }` | GitHub |
 
 ## Work split (no shared files)
 
