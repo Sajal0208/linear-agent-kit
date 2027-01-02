@@ -38,7 +38,7 @@ Then, as `cyrus`:
    - `config-rules.sh`: who may trigger the agent, the tool deny list, the network sandbox.
    - `cyrus.service`: the hardened systemd unit.
    - `Caddyfile.snippet`: forwards only `POST /linear-webhook`.
-6. `sudo systemctl enable --now cyrus` and watch `journalctl -u cyrus -f`.
+6. From your own sudo account, not `cyrus`: `sudo systemctl enable --now cyrus` and watch `sudo journalctl -u cyrus -f`.
 
 On Ubuntu 24.04 the sandbox needs an AppArmor profile that lets `bwrap` use user namespaces.
 
@@ -64,13 +64,13 @@ Each has its own `README.md`, `.env.example`, systemd unit and Caddy block under
 folder. Both read the Cyrus log with `journalctl`, so they run on the same VM. Give them
 **read-only** tokens where the README says so.
 
-## 5. Day to day
+## 5. Daily use
 
 | Action | Command |
 |---|---|
 | Restart | `sudo systemctl restart cyrus` |
-| Logs | `journalctl -u cyrus -f` |
-| Stop everything | `sudo systemctl disable --now cyrus` (Linear webhooks then fail harmlessly) |
+| Logs | `sudo journalctl -u cyrus -f` |
+| Stop everything | `sudo systemctl disable --now cyrus` (Linear webhooks then fail harmlessly.) |
 
 `config.json` hot-reloads, except the allowed-users list, which is read at start. `.env` changes
 need a restart.
