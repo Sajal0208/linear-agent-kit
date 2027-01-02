@@ -38,7 +38,7 @@ Then, as `cyrus`:
    - `config-rules.sh`: who may trigger the agent, the tool deny list, the network sandbox.
    - `cyrus.service`: the hardened systemd unit.
    - `Caddyfile.snippet`: forwards only `POST /linear-webhook`.
-6. `sudo systemctl enable --now cyrus` and watch `journalctl -u cyrus -f`.
+6. From your own sudo account, not `cyrus`: `sudo systemctl enable --now cyrus` and watch `sudo journalctl -u cyrus -f`.
 
 On Ubuntu 24.04 the sandbox needs an AppArmor profile that lets `bwrap` use user namespaces.
 
