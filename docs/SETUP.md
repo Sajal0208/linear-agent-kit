@@ -64,7 +64,7 @@ Each has its own `README.md`, `.env.example`, systemd unit and Caddy block under
 folder. Both read the Cyrus log with `journalctl`, so they run on the same VM. Give them
 **read-only** tokens where the README says so.
 
-## 5. Day to day
+## 5. Daily use
 
 | Action | Command |
 |---|---|
