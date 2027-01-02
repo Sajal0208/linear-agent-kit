@@ -70,7 +70,7 @@ folder. Both read the Cyrus log with `journalctl`, so they run on the same VM. G
 |---|---|
 | Restart | `sudo systemctl restart cyrus` |
 | Logs | `sudo journalctl -u cyrus -f` |
-| Stop everything | `sudo systemctl disable --now cyrus` (Linear webhooks then fail harmlessly) |
+| Stop everything | `sudo systemctl disable --now cyrus` (Linear webhooks then fail harmlessly.) |
 
 `config.json` hot-reloads, except the allowed-users list, which is read at start. `.env` changes
 need a restart.
